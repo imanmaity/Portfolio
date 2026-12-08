@@ -1,4 +1,4 @@
-import { PROFILE, ABOUT, STATS, SKILLS, CERTS, PROJECTS, JOURNEY, isReal } from "./data";
+import { PROFILE, ABOUT, STATS, SKILLS, CERTS, PROJECTS, HIDDEN_REPOS, JOURNEY, isReal } from "./data";
 import Nav from "./components/Nav";
 import Reveal from "./components/Reveal";
 import Typed from "./components/Typed";
@@ -198,7 +198,7 @@ export default function Home() {
         </SpotGrid>
 
         <Reveal>
-          <GitHubRepos user={PROFILE.githubUser} skip={PROJECTS.flatMap((p) => [p.repo, ...(p.alsoRepos || [])]).filter(Boolean)} />
+          <GitHubRepos user={PROFILE.githubUser} skip={PROJECTS.flatMap((p) => [p.repo, ...(p.alsoRepos || [])]).concat(HIDDEN_REPOS).filter(Boolean)} />
         </Reveal>
       </section>
 
@@ -248,6 +248,17 @@ export default function Home() {
                   <b>{g.group}:</b> {g.items.join(", ")}
                 </p>
               ))}
+
+              <h4>Selected projects</h4>
+              {PROJECTS.map((p) => (
+                <div key={p.title} className="sheet__item">
+                  <b>{p.title}</b>
+                  <span>
+                    {p.kind} · {p.year}
+                  </span>
+                  <p>{p.desc}</p>
+                </div>
+              ))}
             </div>
             <div>
               <h4>Experience & education</h4>
@@ -258,17 +269,6 @@ export default function Home() {
                     {j.where} · {j.when}
                   </span>
                   <p>{j.text}</p>
-                </div>
-              ))}
-
-              <h4>Selected projects</h4>
-              {PROJECTS.map((p) => (
-                <div key={p.title} className="sheet__item">
-                  <b>{p.title}</b>
-                  <span>
-                    {p.kind} · {p.year}
-                  </span>
-                  <p>{p.desc}</p>
                 </div>
               ))}
             </div>

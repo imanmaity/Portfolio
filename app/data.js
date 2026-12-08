@@ -29,7 +29,7 @@ export const PROFILE = {
   github: "https://github.com/imanmaity",
 
   // Put a photo in /public (e.g. /public/me.jpg) and set "/me.jpg". Empty = initials card.
-  photo: "",
+  photo: "/me.jpg",
 
   // Your resume lives at /public/resume.pdf
   resumeFile: "/resume.pdf",
@@ -153,20 +153,19 @@ export const PROJECTS = [
     code: "https://github.com/imanmaity/grandrp-rules",
     repo: "grandrp-rules",
   },
-  {
-    title: "This portfolio",
-    kind: "Website",
-    year: "2026",
-    desc: "The site you're on. Next.js, hand-written CSS, auto-loading GitHub projects, dark mode and scroll animation, deployed on Vercel.",
-    tags: ["Next.js", "React", "CSS"],
-    live: "https://maityiman.vercel.app/",
-    code: "https://github.com/imanmaity/Portfolio",
-    repo: "Portfolio",
-  },
 ];
+
+// Repos to keep out of "More on GitHub" without showing them as project cards.
+export const HIDDEN_REPOS = ["Portfolio"];
 
 // Education and experience, newest first.
 export const JOURNEY = [
+  {
+    when: "2025 – Present",
+    title: "Head of Design & Media",
+    where: "NiCHE, The Marketing Club, IMNU",
+    text: "Led branding and content for flagship campus events. 25+ multimedia assets drove a 40% rise in social engagement, plus sponsorship outreach.",
+  },
   {
     when: "Apr – Jun 2026",
     title: "Materials Management Intern",
@@ -174,16 +173,10 @@ export const JOURNEY = [
     text: "Independently ran the full GRV goods-receipt workflow in SAP MM (VL31N), closing the procure-to-pay loop and enabling downstream invoicing. Cut stock-out and overstocking risk by reconciling SAP MM inventory against physical holdings, and evaluated techno-commercial bids on GeM under CVC/GFR norms. Assisted in the end-to-end tender process across procurement, documentation and bid evaluation, managed warehouse inventory, and handled supply chain documentation including Waybills and Goods Receiving Vouchers.",
   },
   {
-    when: "Nov 2025 – Present",
+    when: "Nov – Dec 2025",
     title: "Marketing Intern, Digital Growth",
     where: "JioGames (Reliance Jio), Remote",
     text: "Scaled organic reach to 20M+ views with 45% follower growth and 55% higher engagement through data-backed campaigns.",
-  },
-  {
-    when: "2025 – Present",
-    title: "Head of Design & Media",
-    where: "NiCHE, The Marketing Club, IMNU",
-    text: "Led branding and content for flagship campus events. 25+ multimedia assets drove a 40% rise in social engagement, plus sponsorship outreach.",
   },
   {
     when: "2025 – 2027",

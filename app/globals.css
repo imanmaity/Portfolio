@@ -265,7 +265,7 @@ i { font-style: normal; font-size: 0.85em; opacity: 0.75; transition: transform 
   overflow: hidden;
   animation: bob 7s ease-in-out infinite;
 }
-.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 .photo::after {
   content: "";
   position: absolute; inset: 0;
