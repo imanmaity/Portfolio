@@ -127,9 +127,9 @@ export const PROJECTS = [
     title: "Salary Split",
     kind: "Web app",
     year: "2026",
-    desc: "A planner that splits monthly take-home pay into savings and spending buckets, with a Plan page to set percentages and a Tracker page to follow them month by month.",
-    tags: ["JavaScript", "Personal finance", "Vercel"],
-    live: "", // TODO: public Vercel domain, e.g. https://paisa-planner.vercel.app
+    desc: "Paisa Planner: a personal budgeting tool that divides salary or allowance into planned shares, tracks spending, manages EMIs, credit card bills and bank balances, and estimates whether you can afford a car or bike.",
+    tags: ["Personal finance", "Budgeting", "Vercel"],
+    live: "https://paisa-planner-ten.vercel.app/",
     code: "",
     repo: "",
   },
@@ -171,7 +171,7 @@ export const JOURNEY = [
     when: "Apr – Jun 2026",
     title: "Materials Management Intern",
     where: "Oil & Natural Gas Corporation (ONGC), Ahmedabad",
-    text: "Ran the Goods Receiving Voucher workflow in SAP MM, reconciled SAP inventory against physical stock across drilling chemicals, equipment and general stores, and evaluated vendor bids on GeM under CVC/GFR norms.",
+    text: "Independently ran the full GRV goods-receipt workflow in SAP MM (VL31N), closing the procure-to-pay loop and enabling downstream invoicing. Cut stock-out and overstocking risk by reconciling SAP MM inventory against physical holdings, and evaluated techno-commercial bids on GeM under CVC/GFR norms. Assisted in the end-to-end tender process across procurement, documentation and bid evaluation, managed warehouse inventory, and handled supply chain documentation including Waybills and Goods Receiving Vouchers.",
   },
   {
     when: "Nov 2025 – Present",
@@ -192,10 +192,10 @@ export const JOURNEY = [
     text: "Merit Scholarship, all-India top admits. Coursework in marketing, operations and strategy with field-based projects.",
   },
   {
-    when: "Dec 2022 – May 2025",
-    title: "Analyst, Pega & Salesforce Developer",
-    where: "Capgemini Technology Services, Kolkata",
-    text: "Cut client data-analysis time by 40% with dashboards and apps on Pega and Salesforce, and cut manual processing by 43% by re-architecting background jobs and integrating 30+ REST APIs. Top 12% of the ADAPT cohort.",
+    when: "Dec 2022 – Jun 2025",
+    title: "Pega Developer (Salesforce Associate)",
+    where: "Capgemini, Kolkata (Hybrid)",
+    text: "Developed the Enterprise Data Management App (EDMA) to centralise Roche's pharmaceutical data across hubs including ECAS and Collibra: designed workflows, integrated external systems and configured background processing (schedulers and agents). Strong working knowledge of SIT and UAT, supporting both phases through to production. Earlier on Salesforce, cut manual data processing time by 43% by tuning background processes and agents, and hardened security and data integrity under pharma compliance standards. Started as a Salesforce Trainee, then Pega Trainee. Top 12% of the ADAPT cohort.",
   },
   {
     when: "2018 – 2022",
