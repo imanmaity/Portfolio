@@ -12,6 +12,11 @@ export default function Reveal({ as: Tag = "div", delay = 0, className = "", chi
         if (e.isIntersecting) {
           el.classList.add("is-in");
           io.disconnect();
+          // once the entrance has played, drop the delay so hover effects feel instant
+          setTimeout(() => {
+            el.style.transitionDelay = "0ms";
+            el.classList.add("done");
+          }, 1500 + delay);
         }
       },
       { threshold: 0.12 }

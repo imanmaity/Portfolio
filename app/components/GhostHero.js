@@ -5,6 +5,13 @@ import Typed from "./Typed";
 // Hero with a mouse-reactive ghost word behind the cut-out portrait.
 // The word drifts opposite to the cursor and lights up under it. Pure CSS vars:
 // no re-renders. Disabled on touch screens and when motion is reduced.
+// Splits text into letters so each can react to the cursor.
+function Letters({ text }) {
+  return [...text].map((c, i) => (
+    <span key={i} className="lt" data-lt aria-hidden="true">{c}</span>
+  ));
+}
+
 export default function GhostHero({ profile, links }) {
   const root = useRef(null);
   const ghost = useRef(null);
@@ -16,6 +23,7 @@ export default function GhostHero({ profile, links }) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!matchMedia("(hover: hover)").matches) return;
 
+    const letters = [...el.querySelectorAll("[data-lt]")];
     let raf = 0;
     const move = (e) => {
       cancelAnimationFrame(raf);
@@ -29,9 +37,22 @@ export default function GhostHero({ profile, links }) {
         g.style.setProperty("--mx", `${e.clientX - gr.left}px`);
         g.style.setProperty("--my", `${e.clientY - gr.top}px`);
         el.style.setProperty("--lit", "1");
+        el.style.setProperty("--cx", `${e.clientX - r.left}px`);
+        el.style.setProperty("--cy", `${e.clientY - r.top}px`);
+        // letters of the name lift and warm up as the cursor passes close
+        for (const l of letters) {
+          const lr = l.getBoundingClientRect();
+          const cx = lr.left + lr.width / 2;
+          const cy = lr.top + lr.height / 2 + (l._ty || 0);
+          const k = Math.max(0, 1 - Math.hypot(e.clientX - cx, e.clientY - cy) / 240);
+          l._ty = -k * k * 30;
+          l.style.translate = `0 ${l._ty.toFixed(1)}px`;
+          l.style.setProperty("--k", k.toFixed(2));
+        }
       });
     };
     const leave = () => {
+      for (const l of letters) { l._ty = 0; l.style.translate = "0 0"; l.style.setProperty("--k", "0"); }
       el.style.setProperty("--px", "0");
       el.style.setProperty("--py", "0");
       el.style.setProperty("--lit", "0");
@@ -50,13 +71,16 @@ export default function GhostHero({ profile, links }) {
   return (
     <main id="top" className="gh" ref={root}>
       <div className="gh__glow" aria-hidden="true" />
-      <div className="gh__ghost" ref={ghost} aria-hidden="true">
+      <div className="gh__ghost" ref={ghost} data-speed="0.28" aria-hidden="true">
         {profile.ghostWord}
       </div>
 
+      <div className="gh__spot" aria-hidden="true" />
       {profile.photo && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="gh__photo rise" style={{ "--d": "150ms" }} src={profile.photo} alt={profile.name} />
+        <div className="gh__photo rise" data-speed="0.1" style={{ "--d": "150ms" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="gh__img" src={profile.photo} alt={profile.name} draggable="false" />
+        </div>
       )}
       <div className="gh__fade" aria-hidden="true" />
 
@@ -67,9 +91,9 @@ export default function GhostHero({ profile, links }) {
         </span>
         <p className="gh__hi rise" style={{ "--d": "60ms" }}>Hi, I&apos;m</p>
         <h1 className="gh__name rise" style={{ "--d": "120ms" }} aria-label={profile.name}>
-          <span className="gh__first">{first}</span>
+          <span className="gh__first"><Letters text={first} /></span>
           <br />
-          <span>{rest.join(" ")}</span>
+          <span><Letters text={rest.join(" ")} /></span>
         </h1>
         <p className="role rise" style={{ "--d": "200ms" }}>
           <Typed words={profile.roles} />

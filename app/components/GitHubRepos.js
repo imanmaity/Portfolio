@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { spot } from "./SpotGrid";
+import { spot, unspot } from "./SpotGrid";
 
 const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const pretty = (s) => s.replace(/[-_]+/g, " ");
@@ -49,9 +49,9 @@ export default function GitHubRepos({ user, skip = [] }) {
   if (state.status === "off") return null;
 
   return (
-    <div className="gh">
-      <div className="gh__head">
-        <h3 className="gh__title">
+    <div className="repos">
+      <div className="repos__head">
+        <h3 className="repos__title">
           More on GitHub
           {state.status === "ok" && <span className="count">{state.repos.length}</span>}
         </h3>
@@ -88,7 +88,7 @@ export default function GitHubRepos({ user, skip = [] }) {
       )}
 
       {state.status === "ok" && (
-        <div className="grid" onMouseMove={spot}>
+        <div className="grid" onMouseMove={spot} onMouseLeave={unspot}>
           {shown.map((r) => (
             <article key={r.id} className="card card--repo">
               <div className="chips">
