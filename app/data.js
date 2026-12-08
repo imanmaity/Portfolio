@@ -29,7 +29,9 @@ export const PROFILE = {
   github: "https://github.com/imanmaity",
 
   // Put a photo in /public (e.g. /public/me.jpg) and set "/me.jpg". Empty = initials card.
-  photo: "/me.jpg",
+  photo: "/me-cutout.png",
+  ghostWord: "PORTFOLIO", // faint word behind your photo that reacts to the mouse
+  tagTop: "Product & Strategy", // small label above the big tagline, bottom-right of the hero
 
   // Your resume lives at /public/resume.pdf
   resumeFile: "/resume.pdf",

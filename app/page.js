@@ -1,10 +1,10 @@
 import { PROFILE, ABOUT, STATS, SKILLS, CERTS, PROJECTS, HIDDEN_REPOS, JOURNEY, isReal } from "./data";
 import Nav from "./components/Nav";
 import Reveal from "./components/Reveal";
-import Typed from "./components/Typed";
 import Counter from "./components/Counter";
 import SpotGrid from "./components/SpotGrid";
 import GitHubRepos from "./components/GitHubRepos";
+import GhostHero from "./components/GhostHero";
 import ResumeActions from "./components/ResumeActions";
 
 function Head({ eyebrow, title, sub }) {
@@ -31,74 +31,7 @@ export default function Home() {
       <Nav initials={PROFILE.initials} />
 
       {/* ───────────── HERO ───────────── */}
-      <main id="top" className="hero">
-        <div className="hero__grid">
-          <div className="hero__copy">
-            <span className="status rise" style={{ "--d": "0ms" }}>
-              <span className="status__dot" aria-hidden="true" />
-              {PROFILE.status}
-            </span>
-
-            <h1 className="name rise" style={{ "--d": "80ms" }}>
-              {PROFILE.name}
-            </h1>
-
-            <p className="tagline rise" style={{ "--d": "160ms" }}>
-              {PROFILE.tagline[0]} <span className="x">×</span> {PROFILE.tagline[1]}
-            </p>
-
-            <p className="role rise" style={{ "--d": "230ms" }}>
-              <Typed words={PROFILE.roles} />
-            </p>
-
-            <p className="bio rise" style={{ "--d": "300ms" }}>
-              {PROFILE.bio}
-            </p>
-
-            <div className="hero__cta rise" style={{ "--d": "380ms" }}>
-              <a className="btn btn--solid" href="#projects">
-                View my work <i>→</i>
-              </a>
-              <a className="btn" href="#resume">
-                Resume <i>↓</i>
-              </a>
-            </div>
-
-            {links.length > 0 && (
-              <nav className="links rise" style={{ "--d": "450ms" }} aria-label="Social links">
-                {links.map((l) => (
-                  <a key={l.label} className="link" href={l.href} target="_blank" rel="noopener noreferrer">
-                    {l.label}
-                    <span className="link__arrow" aria-hidden="true">↗</span>
-                  </a>
-                ))}
-              </nav>
-            )}
-
-            <p className="place rise" style={{ "--d": "520ms" }}>{PROFILE.location}</p>
-          </div>
-
-          <aside className="hero__photo rise" style={{ "--d": "200ms" }}>
-            <div className="photo">
-              {PROFILE.photo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={PROFILE.photo} alt={PROFILE.name} />
-              ) : (
-                <>
-                  <span className="photo__initials">{PROFILE.initials}</span>
-                  <span className="photo__caption">your photo here</span>
-                </>
-              )}
-            </div>
-            <span className="orbit orbit--a" aria-hidden="true" />
-            <span className="orbit orbit--b" aria-hidden="true" />
-          </aside>
-        </div>
-
-        <a href="#about" className="scrollcue" aria-label="Scroll to about">
-          <span />
-        </a>
-      </main>
+      <GhostHero profile={PROFILE} links={links} />
 
       {/* ───────────── ABOUT ───────────── */}
       <section id="about" className="section">
