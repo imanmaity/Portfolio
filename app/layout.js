@@ -9,7 +9,7 @@ import "./globals.css";
 export const metadata = {
   title: "Iman Maity | Marketing × Technology",
   description:
-    "MBA (Marketing) + CS engineer building at the intersection of product, marketing, and data.",
+    "MBA (Marketing & Operations) and ex-Capgemini engineer. Building at the intersection of product, marketing and AI. Founder of My Week, 320+ users.",
 };
 
 export const viewport = {

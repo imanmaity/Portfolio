@@ -10,67 +10,109 @@ export const PROFILE = {
   tagline: ["Marketing", "Technology"],
   // Cycles in the line under your name
   roles: [
-    "MBA student, Marketing",
-    "CS engineer",
-    "Builder of tools people use",
-    "Product & analytics thinker",
+    "MBA, Marketing & Operations",
+    "Ex-Capgemini engineer",
+    "Founder of My Week, 320+ users",
+    "Product & strategy thinker",
   ],
-  bio: "MBA in Marketing and a CS engineer. I scope the problem and ship the product on top of it. Building tools real students use, every single day.",
+  bio: "B.Tech in Computer Science, 2.5 years at Capgemini, now an MBA in Marketing and Operations. I scope the problem and ship the product on top of it, like My Week, a scheduling app used by 320+ MBA students.",
+  summary:
+    "Integrated Technology, Product and Strategy professional combining a B.Tech in Computer Science with an MBA in Marketing and Operations. Brings 2.5 years of enterprise software engineering at Capgemini alongside hands-on ownership of a self-initiated, AI-automated product scaled from 0 to 320+ users. Proven across product roadmap management, REST API integration, SAP MM materials management, data analytics and digital growth strategy.",
   location: "Ahmedabad, India",
 
-  // EDIT ME: your GitHub username. Every public repo loads automatically.
+  // Every public repo on this GitHub account loads automatically.
   githubUser: "imanmaity",
 
-  // EDIT ME: contact links. Leave "" or "#" to hide one.
-  email: "", // e.g. "iman@gmail.com"
-  linkedin: "", // e.g. "https://linkedin.com/in/your-name"
+  // Contact links. Leave "" or "#" to hide one.
+  email: "iman.maity.opportunities@gmail.com",
+  linkedin: "https://linkedin.com/in/imanmaity",
   github: "https://github.com/imanmaity",
 
   // Put a photo in /public (e.g. /public/me.jpg) and set "/me.jpg". Empty = initials card.
   photo: "",
 
-  // Put your resume in /public/resume.pdf and set "/resume.pdf".
-  // Empty = the button prints the resume section below as a PDF instead.
-  resumeFile: "",
+  // Your resume lives at /public/resume.pdf
+  resumeFile: "/resume.pdf",
 };
 
 export const ABOUT = [
-  "I'm an MBA student in Ahmedabad with a computer science engineering background. That mix lets me move between the business question and the code that answers it.",
-  "Outside class I build real things: an e-commerce site for a new silk saree brand, a salary-split planner, tools that students actually open every day. I like owning a problem from research to launch.",
-  "I'm looking for product and analyst roles where marketing judgement and technical depth both get used.",
+  "I'm a technology and product person turned MBA. After 2.5 years engineering enterprise software at Capgemini on Pega and Salesforce, I'm at Nirma University doing an MBA in Marketing with a minor in Operations.",
+  "On the side I built and run My Week, an AI-automated class scheduling app. It grew from 0 to 320+ active users across MBA batches through user discovery, a Python and Claude pipeline, CI/CD and analytics-led iteration.",
+  "I'm looking for product, strategy and analyst roles where engineering depth, marketing sense and operations thinking all get used.",
 ];
 
 export const STATS = [
-  { value: 2, suffix: "", label: "Degrees: MBA and CS engineering" },
-  { value: 5, suffix: "", label: "Featured projects below" },
-  { value: 1, suffix: "", label: "Industry research internship" },
+  { value: 2.5, suffix: "", label: "Years engineering enterprise software at Capgemini" },
+  { value: 320, suffix: "+", label: "Active users on My Week, my live product" },
+  { value: 20, suffix: "M+", label: "Views from JioGames growth campaigns" },
 ];
 
 export const SKILLS = [
   {
-    group: "Marketing & business",
+    group: "Product & strategy",
     items: [
-      "Services Marketing",
-      "Market Research",
-      "Industry Analysis",
-      "Brand Positioning",
-      "Report Writing",
-      "Presentations",
+      "Product Roadmapping",
+      "Product Discovery",
+      "Requirement Gathering",
+      "User Stories",
+      "GTM Strategy",
+      "Market & Competitive Analysis",
+      "Stakeholder Management",
+      "Agile / Scrum",
+      "User Research",
     ],
   },
   {
-    group: "Technology",
-    items: ["HTML & CSS", "JavaScript", "React", "Next.js", "Responsive Design", "Git & GitHub"],
+    group: "Technology & AI",
+    items: [
+      "Python",
+      "SQL",
+      "REST APIs",
+      "Data Structures & Algorithms",
+      "Generative AI / Claude LLM",
+      "GitHub Actions CI/CD",
+      "GoatCounter Analytics",
+      "KPI Dashboards",
+    ],
   },
   {
-    group: "Tools",
-    items: ["Vercel", "Excel", "E-commerce", "Data Analysis"],
+    group: "Enterprise systems",
+    items: [
+      "Pega PRPC",
+      "Pega GenAI",
+      "Salesforce (LWC, Visualforce)",
+      "SAP MM",
+      "ERPNext",
+      "Process Automation",
+      "Digital Transformation",
+    ],
   },
+];
+
+export const CERTS = [
+  "Salesforce Certified Platform Developer I (2023)",
+  "Certified Pega System Architect, Pegasystems (2023)",
+  "Operations Management Specialist on ERPNext (2026)",
+  "Merit Scholarship, IMNU (2025)",
+  "Top 12% of Capgemini ADAPT cohort (2023)",
+  "State-Level Delegate, International Day of Light (SPIE-OSA)",
 ];
 
 // Hand-picked work. Add the live URL in `live` and the GitHub repo in `code`.
 // `repo` is the GitHub repo name, so it isn't listed twice under "More on GitHub".
 export const PROJECTS = [
+  {
+    title: "My Week",
+    kind: "Live product",
+    year: "2025 – now",
+    desc: "Mobile-first student hub for MBA batches, used by 320+ students. Personalised timetable by roll number, attendance tracking, next-class countdown, shared notes, e-books and a shareable daily schedule. Built on an automated Python and Claude pipeline with GitHub Actions deploys.",
+    tags: ["Python", "Claude LLM", "CI/CD", "Product"],
+    live: "https://imanmaity.github.io/classic-maarlbros-got-you-covered/",
+    code: "https://github.com/imanmaity/classic-maarlbros-got-you-covered",
+    repo: "classic-maarlbros-got-you-covered",
+    // the reusable IMBA-batch clone of My Week, hidden from "More on GitHub" too
+    alsoRepos: ["classic-maarlbros-got-you-covered-imba"],
+  },
   {
     title: "Murshidabad Silk House",
     kind: "Website",
@@ -117,7 +159,7 @@ export const PROJECTS = [
     year: "2026",
     desc: "The site you're on. Next.js, hand-written CSS, auto-loading GitHub projects, dark mode and scroll animation, deployed on Vercel.",
     tags: ["Next.js", "React", "CSS"],
-    live: "https://portfolio-1o6ozhx7m-imanmaitys-projects.vercel.app/",
+    live: "https://maityiman.vercel.app/",
     code: "https://github.com/imanmaity/Portfolio",
     repo: "Portfolio",
   },
@@ -126,19 +168,47 @@ export const PROJECTS = [
 // Education and experience, newest first.
 export const JOURNEY = [
   {
-    when: "Present",
-    title: "MBA (Full-Time), Marketing",
-    where: "Institute of Management, Nirma University",
-    text: "Coursework in services marketing, analytics and strategy, with field-based projects such as the Services Marketing 'Field Consultant for a Day' assignment.",
+    when: "Apr – Jun 2026",
+    title: "Materials Management Intern",
+    where: "Oil & Natural Gas Corporation (ONGC), Ahmedabad",
+    text: "Ran the Goods Receiving Voucher workflow in SAP MM, reconciled SAP inventory against physical stock across drilling chemicals, equipment and general stores, and evaluated vendor bids on GeM under CVC/GFR norms.",
   },
   {
-    when: "2026",
-    title: "Research Intern",
-    where: "Gallons",
-    text: "Researched and wrote a formal industry report on the Indian packaged drinking water market.",
+    when: "Nov 2025 – Present",
+    title: "Marketing Intern, Digital Growth",
+    where: "JioGames (Reliance Jio), Remote",
+    text: "Scaled organic reach to 20M+ views with 45% follower growth and 55% higher engagement through data-backed campaigns.",
   },
-  // Add more:
-  // { when: "2020 – 2024", title: "B.E. / B.Tech, Computer Science", where: "Your college", text: "..." },
+  {
+    when: "2025 – Present",
+    title: "Head of Design & Media",
+    where: "NiCHE, The Marketing Club, IMNU",
+    text: "Led branding and content for flagship campus events. 25+ multimedia assets drove a 40% rise in social engagement, plus sponsorship outreach.",
+  },
+  {
+    when: "2025 – 2027",
+    title: "MBA, Marketing (Minor: Operations)",
+    where: "Institute of Management, Nirma University",
+    text: "Merit Scholarship, all-India top admits. Coursework in marketing, operations and strategy with field-based projects.",
+  },
+  {
+    when: "Dec 2022 – May 2025",
+    title: "Analyst, Pega & Salesforce Developer",
+    where: "Capgemini Technology Services, Kolkata",
+    text: "Cut client data-analysis time by 40% with dashboards and apps on Pega and Salesforce, and cut manual processing by 43% by re-architecting background jobs and integrating 30+ REST APIs. Top 12% of the ADAPT cohort.",
+  },
+  {
+    when: "2018 – 2022",
+    title: "B.Tech, Computer Science & Engineering",
+    where: "University of Engineering & Management, Kolkata",
+    text: "Graduated with 74.1%.",
+  },
+  {
+    when: "Jun – Jul 2021",
+    title: "Network & Systems Engineering Intern",
+    where: "NTPC, Farakka",
+    text: "Managed server wing and mother hub infrastructure to minimise downtime with structured cable management.",
+  },
 ];
 
 export const NAV = [

@@ -1,4 +1,4 @@
-import { PROFILE, ABOUT, STATS, SKILLS, PROJECTS, JOURNEY, isReal } from "./data";
+import { PROFILE, ABOUT, STATS, SKILLS, CERTS, PROJECTS, JOURNEY, isReal } from "./data";
 import Nav from "./components/Nav";
 import Reveal from "./components/Reveal";
 import Typed from "./components/Typed";
@@ -139,6 +139,14 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
+        <Reveal className="certs">
+          <h3>Certifications &amp; recognition</h3>
+          <ul>
+            {CERTS.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+        </Reveal>
         <div className="marquee" aria-hidden="true">
           <div className="marquee__track">
             {[...marquee, ...marquee].map((s, i) => (
@@ -190,7 +198,7 @@ export default function Home() {
         </SpotGrid>
 
         <Reveal>
-          <GitHubRepos user={PROFILE.githubUser} skip={PROJECTS.map((p) => p.repo).filter(Boolean)} />
+          <GitHubRepos user={PROFILE.githubUser} skip={PROJECTS.flatMap((p) => [p.repo, ...(p.alsoRepos || [])]).filter(Boolean)} />
         </Reveal>
       </section>
 
@@ -227,7 +235,12 @@ export default function Home() {
           <div className="sheet__cols">
             <div>
               <h4>Summary</h4>
-              <p>{PROFILE.bio}</p>
+              <p>{PROFILE.summary || PROFILE.bio}</p>
+
+              <h4>Certifications</h4>
+              {CERTS.map((c) => (
+                <p key={c} className="sheet__skill">{c}</p>
+              ))}
 
               <h4>Skills</h4>
               {SKILLS.map((g) => (

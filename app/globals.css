@@ -60,7 +60,7 @@ i { font-style: normal; font-size: 0.85em; opacity: 0.75; transition: transform 
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
@@ -346,8 +346,9 @@ i { font-style: normal; font-size: 0.85em; opacity: 0.75; transition: transform 
   border-radius: 16px;
   padding: 1.1rem 1.3rem;
 }
-.stat strong { font-family: var(--font-display); font-size: 2.3rem; color: var(--accent); min-width: 2.4ch; letter-spacing: -0.02em; }
-.stat span { color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+.stat strong { font-family: var(--font-display); font-size: 2.3rem; color: var(--accent); min-width: 5.4rem; letter-spacing: -0.02em; }
+.stat > span { color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+.stat strong span { color: inherit; font-size: inherit; line-height: inherit; }
 
 /* skills */
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
@@ -363,6 +364,11 @@ i { font-style: normal; font-size: 0.85em; opacity: 0.75; transition: transform 
   transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s;
 }
 .skillgroup li:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+
+.certs { margin-top: 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem; }
+.certs h3 { font-family: var(--font-display); font-size: 1rem; margin-bottom: 1rem; }
+.certs ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.certs li { font-size: 0.84rem; padding: 0.35rem 0.75rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); background: var(--accent-soft); }
 
 .marquee { margin: 3rem -1.5rem 0; overflow: hidden; border-block: 1px solid var(--line); padding: 1rem 0; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee__track { display: flex; width: max-content; animation: scroll 38s linear infinite; }
