@@ -5,6 +5,9 @@ import Counter from "./components/Counter";
 import SpotGrid from "./components/SpotGrid";
 import GitHubRepos from "./components/GitHubRepos";
 import GhostHero from "./components/GhostHero";
+import ScrollFX from "./components/ScrollFX";
+import SmoothScroll from "./components/SmoothScroll";
+import CursorFX from "./components/CursorFX";
 import ResumeActions from "./components/ResumeActions";
 
 function Head({ eyebrow, title, sub }) {
@@ -31,6 +34,9 @@ export default function Home() {
       <Nav initials={PROFILE.initials} />
 
       {/* ───────────── HERO ───────────── */}
+      <SmoothScroll />
+      <CursorFX />
+      <ScrollFX />
       <GhostHero profile={PROFILE} links={links} />
 
       {/* ───────────── ABOUT ───────────── */}
