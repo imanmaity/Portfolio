@@ -16,7 +16,9 @@ Edit a file in GitHub's web UI → **Commit**. Vercel rebuilds and redeploys in
 ~30 seconds. Look for the lines marked `EDIT ME`.
 
 ## Where things live
-- `app/page.js` — the hero content (name, tagline, bio, links).
-- `app/globals.css` — all the styling. The `:root` block at the top holds the
-  colours and fonts; change one value, the whole page re-skins.
-- `app/layout.js` — the browser-tab title and link-preview text.
+- `app/data.js` — **edit this first.** Name, bio, links, skills, projects, journey, GitHub username, resume file. Empty links hide themselves.
+- `app/page.js` — page layout and sections.
+- `app/components/` — nav, scroll reveal, typing effect, counters, GitHub repo loader.
+- `app/globals.css` — all styling. The `:root` block holds colours and fonts (light + dark).
+- `app/layout.js` — browser-tab title and link-preview text.
+- `public/` — put `resume.pdf` and your photo (`me.jpg`) here, then set `resumeFile` and `photo` in `data.js`.
