@@ -136,6 +136,16 @@ export const PROJECTS = [
     repo: "",
   },
   {
+    title: "Wanderly",
+    kind: "Web app",
+    year: "2026",
+    desc: "Trip planner for Indian getaways, built for students, friend groups and couples. Pick dates, travellers and budget to get ranked destinations with a dated itinerary, train, bus and flight options with estimated times and fares, packing and permit checklists, a long-weekend finder and a group expense splitter. Optional Google sign-in syncs trips to your own Drive, with nothing stored on a server.",
+    tags: ["Travel", "Trip planning", "Vercel"],
+    live: "https://wanderly-trips.vercel.app/",
+    code: "",
+    repo: "",
+  },
+  {
     title: "LEO Code Finder",
     kind: "Web app",
     year: "2026",
